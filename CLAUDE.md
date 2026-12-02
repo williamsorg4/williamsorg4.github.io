@@ -8,6 +8,7 @@ William Sorg's personal homepage: one static page on GitHub Pages. Statistics & 
 - Type: Crimson Text (serif) for everything readable, and Inter at 12px only for small labels (`.small`). Fonts are self-hosted in `assets/fonts/`, so never link Google Fonts.
 - Hero figures are original statistical artwork in thin ink lines with a single scarlet accent and a dry one-line caption ("Fig. 1 — ..."). Redraw William's real figures from their data in this style. Don't paste screenshots.
 - Accent color is #BB0000 (Ohio State scarlet) for every accent. Tab icon is 'WS' in Playfair Display Bold Italic, #BB0000, outlined as paths in assets/favicon.svg.
+- Header is sticky (61px desktop / 51px phone) with a 1px #e4e2dc bottom line and 15px menu text; section anchors use scroll-margin-top so headings land below it.
 
 ## Tech rules
 - Plain HTML/CSS/JS, with no framework, bundler, or npm dependencies, and no analytics or tracking.
