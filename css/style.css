@@ -56,8 +56,8 @@ img,svg{display:block;max-width:100%;height:auto}
 .art svg.measuring *{animation:none!important;transform:none!important}
 /* full-canvas background rects (e.g. the Boston map) would make the bounds the whole canvas */
 .art svg.measuring rect[width="100%"]{display:none}
-/* caption hangs a fixed 18px under the drawing itself (js/main.js → placeCaption) */
-.hero-art figcaption{position:absolute;left:0;right:0;top:calc(var(--cap-top,100%) + 18px);text-align:right;font-style:italic;color:var(--grey);font-size:17px}
+/* caption sits 12px under the drawing, aligned to its left edge (js/main.js → placeCaption) */
+.hero-art figcaption{position:absolute;left:var(--cap-left,0);width:min(max(var(--cap-width,100%),380px),calc(100% - var(--cap-left,0px)));top:calc(var(--cap-top,100%) + 12px);text-align:left;font-style:italic;color:var(--grey);font-size:17px}
 .hero-art figcaption b{font-style:normal;font-weight:500;color:var(--ink);text-transform:uppercase;margin-right:10px;font-size:11px;letter-spacing:.1em}
 
 /* load animations (hooks set in tools/generate_art.py) */
@@ -162,7 +162,7 @@ footer{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;
   .top nav a{margin-left:14px}
   .hero{grid-template-columns:1fr;min-height:0;gap:28px;padding-top:24px}
   .hero-art{justify-self:center;width:100%}
-  .hero-art figcaption{text-align:left;font-size:15px}
+  .hero-art figcaption{font-size:15px}
   .big-name{font-size:clamp(68px,21vw,114px);margin-bottom:18px}
   .projects a{grid-template-columns:1fr auto;row-gap:4px}
   .projects .code{grid-column:1/-1}

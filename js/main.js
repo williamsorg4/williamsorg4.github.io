@@ -50,8 +50,11 @@ function placeCaption() {
   const svg = art && art.querySelector("svg");
   if (!fig || !svg || !svg.viewBox.baseVal || !svg.viewBox.baseVal.width) return;
   const vb = svg.viewBox.baseVal, W = art.clientWidth, H = art.clientHeight;
-  const drawn = vb.height * Math.min(W / vb.width, H / vb.height);
-  fig.style.setProperty("--cap-top", `${art.offsetTop + (H + drawn) / 2}px`);
+  const s = Math.min(W / vb.width, H / vb.height);
+  const dw = vb.width * s, dh = vb.height * s;     // size of the drawing as shown
+  fig.style.setProperty("--cap-top", `${art.offsetTop + (H + dh) / 2}px`);
+  fig.style.setProperty("--cap-left", `${art.offsetLeft + (W - dw) / 2}px`);
+  fig.style.setProperty("--cap-width", `${dw}px`);
 }
 addEventListener("resize", placeCaption);
 

@@ -12,7 +12,7 @@ William Sorg's personal homepage: one static page on GitHub Pages. Statistics & 
 
 ## Tech rules
 - Hero figures sit in a fixed 1:1 frame (.art), centered, so the name's position never depends on the figure. Square figures fill it; wide ones letterbox.
-- Hero frame (.art) is a fixed square; fitToFrame() trims each SVG and centers it; placeCaption() hangs the caption 18px under the drawing's real bottom, so the gap is constant and the name never moves.
+- Hero frame (.art) is a fixed square; fitToFrame() trims each SVG and centers it; placeCaption() puts the caption 12px under the drawing, aligned to the drawing's left edge and width (min 380px so short captions stay on one line, never past the frame).
 - Plain HTML/CSS/JS, with no framework, bundler, or npm dependencies, and no analytics or tracking.
 - Everything has to work when served statically from the repo root (GitHub Pages, `.nojekyll` present).
 - Respect `prefers-reduced-motion`, keep the semantic HTML and alt text, and keep the mobile layout working (check at 390px).
