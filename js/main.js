@@ -31,8 +31,7 @@ function storage(key, value) {
   } catch { return null; }
 }
 
-/* Trim each figure's built-in margins and sit it on the bottom of the frame,
-   so the caption is always the same distance below the drawing.            */
+/* Trim each figure's built-in margins and center it in the fixed frame.  */
 function fitToFrame(svg) {
   if (!svg) return;
   svg.classList.add("measuring");                 // measure the finished drawing, not the first animation frame
@@ -40,8 +39,21 @@ function fitToFrame(svg) {
   svg.classList.remove("measuring");
   if (!b.width || !b.height) return;
   svg.setAttribute("viewBox", `${b.x - pad} ${b.y - pad} ${b.width + 2 * pad} ${b.height + 2 * pad}`);
-  svg.setAttribute("preserveAspectRatio", "xMidYMax meet");
+  svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
 }
+
+/* Hang the caption a fixed distance under the drawing's real bottom edge,
+   wherever that falls inside the frame (the frame itself never moves).    */
+function placeCaption() {
+  const fig = document.querySelector(".hero-art");
+  const art = document.getElementById("art");
+  const svg = art && art.querySelector("svg");
+  if (!fig || !svg || !svg.viewBox.baseVal || !svg.viewBox.baseVal.width) return;
+  const vb = svg.viewBox.baseVal, W = art.clientWidth, H = art.clientHeight;
+  const drawn = vb.height * Math.min(W / vb.width, H / vb.height);
+  fig.style.setProperty("--cap-top", `${art.offsetTop + (H + drawn) / 2}px`);
+}
+addEventListener("resize", placeCaption);
 
 async function loadFigure() {
   const host = document.getElementById("art");
@@ -59,6 +71,7 @@ async function loadFigure() {
     if (!res.ok) throw new Error(res.status);
     host.innerHTML = await res.text();             // inline so the load animation can run
     fitToFrame(host.querySelector("svg"));
+    placeCaption();
     const svg = host.querySelector("svg");
     if (fig.init && svg) fig.init(svg);
   } catch {
