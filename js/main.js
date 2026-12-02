@@ -31,6 +31,18 @@ function storage(key, value) {
   } catch { return null; }
 }
 
+/* Trim each figure's built-in margins and sit it on the bottom of the frame,
+   so the caption is always the same distance below the drawing.            */
+function fitToFrame(svg) {
+  if (!svg) return;
+  svg.classList.add("measuring");                 // measure the finished drawing, not the first animation frame
+  const b = svg.getBBox(), pad = 2;
+  svg.classList.remove("measuring");
+  if (!b.width || !b.height) return;
+  svg.setAttribute("viewBox", `${b.x - pad} ${b.y - pad} ${b.width + 2 * pad} ${b.height + 2 * pad}`);
+  svg.setAttribute("preserveAspectRatio", "xMidYMax meet");
+}
+
 async function loadFigure() {
   const host = document.getElementById("art");
   const cap = document.getElementById("caption");
@@ -46,6 +58,7 @@ async function loadFigure() {
     const res = await fetch(fig.src);
     if (!res.ok) throw new Error(res.status);
     host.innerHTML = await res.text();             // inline so the load animation can run
+    fitToFrame(host.querySelector("svg"));
     const svg = host.querySelector("svg");
     if (fig.init && svg) fig.init(svg);
   } catch {
@@ -60,7 +73,6 @@ async function loadFigure() {
    split into two <path>s (path data copied as is) so each can be dashed
    on its own, the same way in every browser.                        */
 function drawBoston(svg) {
-  svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const route = svg.querySelector(".route"), hills = svg.querySelector(".hills");
   if (!route || !hills) return;
