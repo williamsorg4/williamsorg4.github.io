@@ -53,6 +53,7 @@ img,svg{display:block;max-width:100%;height:auto}
 .art svg,.art img{position:absolute;inset:0;width:100%;height:100%}
 .art img{object-fit:contain}
 .art svg text{font-family:var(--sans)}
+.art svg text[font-family^="Crimson"]{font-family:var(--serif)}
 .art svg.measuring *{animation:none!important;transform:none!important}
 /* full-canvas background rects (e.g. the Boston map) would make the bounds the whole canvas */
 .art svg.measuring rect[width="100%"]{display:none}
@@ -190,5 +191,6 @@ footer{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .lightbox[open],.lightbox::backdrop{animation:none}
-  .art *{animation:none!important;opacity:1!important;transform:none!important;stroke-dashoffset:0!important}
+  /* .loop-art figures (the BITEVelo SVGs) carry their own reduced-motion end state */
+  .art:not(.loop-art) *{animation:none!important;opacity:1!important;transform:none!important;stroke-dashoffset:0!important}
 }

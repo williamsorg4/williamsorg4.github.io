@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-all22" viewBox="0 15 53.3 24" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Top-down view of all 22 players at the snap of a play-action pass; one linebacker, in red, steps toward the fake handoff.">
+<style>
+#fig-all22 .lb{animation:bite-b-lb 5s ease-in-out infinite}
+#fig-all22 .bite{stroke-dasharray:1;stroke-dashoffset:1;animation:bite-b-draw 5s ease-in-out infinite}
+#fig-all22 .mesh{animation:bite-b-mesh 5s ease-in-out infinite}
+@keyframes bite-b-lb{0%,12%{transform:translate(0,0);opacity:1}55%,86%{transform:translate(-3px,2px);opacity:1}95%{transform:translate(-3px,2px);opacity:0}100%{transform:translate(0,0);opacity:0}}
+@keyframes bite-b-draw{0%,12%{stroke-dashoffset:1;opacity:1}55%,86%{stroke-dashoffset:0;opacity:1}95%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes bite-b-mesh{0%,5%{opacity:0.15}30%,86%{opacity:1}100%{opacity:0.15}}
+@media (prefers-reduced-motion:reduce){#fig-all22 *{animation:none!important;stroke-dashoffset:0!important;opacity:1!important}#fig-all22 .lb{transform:translate(-3px,2px)}}
+</style>
+<rect x="0" y="15" width="53.3" height="24" fill="#fafaf7"></rect>
+    <rect x="0" y="15" width="53.3" height="24" fill="#fafaf7"></rect>
+      <line x1="0" y1="15" x2="53.3" y2="15" stroke="#E2E2E2" stroke-width="0.08"></line>
+      <line x1="0" y1="20" x2="53.3" y2="20" stroke="#E2E2E2" stroke-width="0.08"></line>
+      <line x1="0" y1="25" x2="53.3" y2="25" stroke="#E2E2E2" stroke-width="0.08"></line>
+      <line x1="0" y1="35" x2="53.3" y2="35" stroke="#E2E2E2" stroke-width="0.08"></line>
+      <line x1="0.3" y1="16" x2="1.1" y2="16" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="23.2" y1="16" x2="23.95" y2="16" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="29.35" y1="16" x2="30.1" y2="16" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="52.2" y1="16" x2="53.0" y2="16" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="0.3" y1="17" x2="1.1" y2="17" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="23.2" y1="17" x2="23.95" y2="17" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="29.35" y1="17" x2="30.1" y2="17" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="52.2" y1="17" x2="53.0" y2="17" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="0.3" y1="18" x2="1.1" y2="18" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="23.2" y1="18" x2="23.95" y2="18" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="29.35" y1="18" x2="30.1" y2="18" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="52.2" y1="18" x2="53.0" y2="18" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="0.3" y1="19" x2="1.1" y2="19" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="23.2" y1="19" x2="23.95" y2="19" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="29.35" y1="19" x2="30.1" y2="19" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="52.2" y1="19" x2="53.0" y2="19" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="0.3" y1="21" x2="1.1" y2="21" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="23.2" y1="21" x2="23.95" y2="21" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="29.35" y1="21" x2="30.1" y2="21" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="52.2" y1="21" x2="53.0" y2="21" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="0.3" y1="22" x2="1.1" y2="22" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="23.2" y1="22" x2="23.95" y2="22" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="29.35" y1="22" x2="30.1" y2="22" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="52.2" y1="22" x2="53.0" y2="22" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="0.3" y1="23" x2="1.1" y2="23" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="23.2" y1="23" x2="23.95" y2="23" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="29.35" y1="23" x2="30.1" y2="23" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="52.2" y1="23" x2="53.0" y2="23" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="0.3" y1="24" x2="1.1" y2="24" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="23.2" y1="24" x2="23.95" y2="24" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="29.35" y1="24" x2="30.1" y2="24" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="52.2" y1="24" x2="53.0" y2="24" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="0.3" y1="26" x2="1.1" y2="26" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="23.2" y1="26" x2="23.95" y2="26" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="29.35" y1="26" x2="30.1" y2="26" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="52.2" y1="26" x2="53.0" y2="26" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="0.3" y1="27" x2="1.1" y2="27" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="23.2" y1="27" x2="23.95" y2="27" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="29.35" y1="27" x2="30.1" y2="27" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="52.2" y1="27" x2="53.0" y2="27" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="0.3" y1="28" x2="1.1" y2="28" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="23.2" y1="28" x2="23.95" y2="28" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="29.35" y1="28" x2="30.1" y2="28" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="52.2" y1="28" x2="53.0" y2="28" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="0.3" y1="29" x2="1.1" y2="29" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="23.2" y1="29" x2="23.95" y2="29" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="29.35" y1="29" x2="30.1" y2="29" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="52.2" y1="29" x2="53.0" y2="29" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="0.3" y1="31" x2="1.1" y2="31" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="23.2" y1="31" x2="23.95" y2="31" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="29.35" y1="31" x2="30.1" y2="31" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="52.2" y1="31" x2="53.0" y2="31" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="0.3" y1="32" x2="1.1" y2="32" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="23.2" y1="32" x2="23.95" y2="32" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="29.35" y1="32" x2="30.1" y2="32" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="52.2" y1="32" x2="53.0" y2="32" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="0.3" y1="33" x2="1.1" y2="33" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="23.2" y1="33" x2="23.95" y2="33" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="29.35" y1="33" x2="30.1" y2="33" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="52.2" y1="33" x2="53.0" y2="33" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="0.3" y1="34" x2="1.1" y2="34" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="23.2" y1="34" x2="23.95" y2="34" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="29.35" y1="34" x2="30.1" y2="34" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="52.2" y1="34" x2="53.0" y2="34" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="0.3" y1="36" x2="1.1" y2="36" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="23.2" y1="36" x2="23.95" y2="36" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="29.35" y1="36" x2="30.1" y2="36" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="52.2" y1="36" x2="53.0" y2="36" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="0.3" y1="37" x2="1.1" y2="37" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="23.2" y1="37" x2="23.95" y2="37" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="29.35" y1="37" x2="30.1" y2="37" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="52.2" y1="37" x2="53.0" y2="37" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="0.3" y1="38" x2="1.1" y2="38" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="23.2" y1="38" x2="23.95" y2="38" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="29.35" y1="38" x2="30.1" y2="38" stroke="#D6D6D6" stroke-width="0.07"></line>
+      <line x1="52.2" y1="38" x2="53.0" y2="38" stroke="#D6D6D6" stroke-width="0.07"></line>
+    <line x1="0" y1="30" x2="53.3" y2="30" stroke="#111111" stroke-width="0.09" stroke-dasharray="0.5 0.35"></line>
+    <line x1="27.98" y1="15" x2="21.64" y2="39" stroke="#111111" stroke-width="0.06" stroke-dasharray="0.1 0.25" stroke-linecap="round"></line>
+    <g class="mesh">
+      <line x1="24.0" y1="34.7" x2="22.8" y2="35.25" stroke="#111111" stroke-width="0.07" stroke-dasharray="0.2 0.15"></line>
+      <line x1="21.8" y1="36.5" x2="22.8" y2="35.25" stroke="#111111" stroke-width="0.07" stroke-dasharray="0.2 0.15"></line>
+      <polygon points="22.8,34.6 22.25,35.55 23.35,35.55" fill="#111111"></polygon>
+    </g>
+      <circle cx="26.3" cy="30.7" r="0.48" fill="#FFFFFF" stroke="#111111" stroke-width="0.12"></circle>
+      <circle cx="25.15" cy="30.7" r="0.48" fill="#FFFFFF" stroke="#111111" stroke-width="0.12"></circle>
+      <circle cx="24.0" cy="30.7" r="0.48" fill="#FFFFFF" stroke="#111111" stroke-width="0.12"></circle>
+      <circle cx="22.85" cy="30.7" r="0.48" fill="#FFFFFF" stroke="#111111" stroke-width="0.12"></circle>
+      <circle cx="21.7" cy="30.7" r="0.48" fill="#FFFFFF" stroke="#111111" stroke-width="0.12"></circle>
+      <circle cx="20.5" cy="30.7" r="0.48" fill="#FFFFFF" stroke="#111111" stroke-width="0.12"></circle>
+      <circle cx="24.0" cy="34.7" r="0.48" fill="#FFFFFF" stroke="#111111" stroke-width="0.12"></circle>
+      <circle cx="21.8" cy="36.5" r="0.48" fill="#FFFFFF" stroke="#111111" stroke-width="0.12"></circle>
+      <circle cx="45.3" cy="30.4" r="0.48" fill="#FFFFFF" stroke="#111111" stroke-width="0.12"></circle>
+      <circle cx="6.3" cy="30.4" r="0.48" fill="#FFFFFF" stroke="#111111" stroke-width="0.12"></circle>
+      <circle cx="13.3" cy="31.4" r="0.48" fill="#FFFFFF" stroke="#111111" stroke-width="0.12"></circle>
+      <circle cx="26.7" cy="29" r="0.45" fill="#111111"></circle>
+      <circle cx="24.7" cy="29" r="0.45" fill="#111111"></circle>
+      <circle cx="23.1" cy="29" r="0.45" fill="#111111"></circle>
+      <circle cx="21.2" cy="29" r="0.45" fill="#111111"></circle>
+      <circle cx="29.8" cy="25" r="0.45" fill="#111111"></circle>
+      <circle cx="19.7" cy="25" r="0.45" fill="#111111"></circle>
+      <circle cx="45.3" cy="23.5" r="0.45" fill="#111111"></circle>
+      <circle cx="6.3" cy="23.5" r="0.45" fill="#111111"></circle>
+      <circle cx="34.3" cy="17" r="0.45" fill="#111111"></circle>
+      <circle cx="16.3" cy="18" r="0.45" fill="#111111"></circle>
+    <circle cx="25.3" cy="25" r="0.45" fill="none" stroke="#111111" stroke-width="0.08" stroke-dasharray="0.15 0.12"></circle>
+    <line class="bite" pathLength="1" x1="25.3" y1="25" x2="24.67" y2="27.58" stroke="#BB0000" stroke-width="0.22" stroke-linecap="round"></line>
+    <circle class="lb" cx="25.3" cy="25" r="0.52" fill="#BB0000"></circle>
+  </svg>

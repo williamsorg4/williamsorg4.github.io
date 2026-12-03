@@ -5,12 +5,16 @@
    To add a figure: put an SVG in art/ and add an entry here.
    Every figure is shown centered in the same square frame.
    `init` runs once the SVG is inlined (e.g. a scripted entrance).
+   `fit: false` keeps the SVG's own viewBox (for drawings already cropped
+   tight, where the 2-unit trim padding would be a wide margin).
    Force one with ?fig=<id>, e.g. ?fig=bogota.                      */
 const FIGURES = [
   { id: "galton", src: "art/galton.svg",          caption: "900 small decisions, one bell curve. The red one is me." },
   { id: "walk",   src: "art/random-walk.svg",     caption: "A random walk, five thousand steps so far. The next one is a PhD.", cls: "walk-art" },
   { id: "hill",   src: "art/boston-marathon-map.svg", caption: "Boston Marathon Course", cls: "boston-art", init: drawBoston },
   { id: "bogota", src: "art/bogota-jobs.svg",     caption: "Job density in Bogotá.", cls: "map-art" },
+  { id: "bite",   src: "art/bite-a.svg",          caption: "Bite, measured. Every step toward the fake, divided by the time it took.", cls: "loop-art", fit: false },
+  { id: "all22",  src: "art/bite-b.svg",          caption: "Twenty-one players doing their jobs. One linebacker reading the mesh.", cls: "loop-art", fit: false },
 ];
 
 /* ── 2. Game day ──────────────────────────────────────────────
@@ -72,8 +76,8 @@ async function loadFigure() {
   try {
     const res = await fetch(fig.src);
     if (!res.ok) throw new Error(res.status);
-    host.innerHTML = await res.text();             // inline so the load animation can run
-    fitToFrame(host.querySelector("svg"));
+    host.innerHTML = await res.text();             // inline so the load animation can run (fresh nodes, so loops start at 0)
+    if (fig.fit !== false) fitToFrame(host.querySelector("svg"));
     placeCaption();
     const svg = host.querySelector("svg");
     if (fig.init && svg) fig.init(svg);
