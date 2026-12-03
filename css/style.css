@@ -56,8 +56,8 @@ img,svg{display:block;max-width:100%;height:auto}
 .art svg.measuring *{animation:none!important;transform:none!important}
 /* full-canvas background rects (e.g. the Boston map) would make the bounds the whole canvas */
 .art svg.measuring rect[width="100%"]{display:none}
-/* caption sits 12px under the drawing, aligned to its left edge (js/main.js → placeCaption) */
-.hero-art figcaption{position:absolute;left:var(--cap-left,0);width:min(max(var(--cap-width,100%),380px),calc(100% - var(--cap-left,0px)));top:calc(var(--cap-top,100%) + 12px);text-align:left;font-style:italic;color:var(--grey);font-size:17px}
+/* caption sits 12px under the drawing, aligned to its right edge (js/main.js → placeCaption) */
+.hero-art figcaption{position:absolute;left:auto;right:var(--cap-right,0px);width:min(max(var(--cap-width,100%),380px),calc(100% - var(--cap-right,0px)));top:calc(var(--cap-top,100%) + 12px);text-align:right;font-style:italic;color:var(--grey);font-size:17px}
 .hero-art figcaption b{font-style:normal;font-weight:500;color:var(--ink);text-transform:uppercase;margin-right:10px;font-size:11px;letter-spacing:.1em}
 
 /* load animations (hooks set in tools/generate_art.py) */
@@ -95,6 +95,11 @@ img,svg{display:block;max-width:100%;height:auto}
 /* ── Roles ──────────────────────────────────────────────────── */
 .roles{display:grid;grid-template-columns:minmax(260px,420px) 1fr 1fr;gap:40px;padding:var(--gap) var(--pad) 0}
 .roles h3{margin-bottom:14px}
+.roles .who h2{margin-bottom:22px}
+.portrait-fig{margin:0;display:flex;flex-direction:column;align-items:center}
+.portrait{width:min(260px,100%);height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:50%}
+.portrait-fig figcaption{margin-top:12px;text-align:center;font-style:italic;color:var(--grey);font-size:16px}
+.portrait-fig figcaption b{font-style:normal;font-weight:500;color:var(--ink);text-transform:uppercase;margin-right:8px;font-size:11px;letter-spacing:.1em}
 .roles li{margin-bottom:12px}
 .roles li i{color:var(--grey)}
 .cv-link{margin-top:26px}

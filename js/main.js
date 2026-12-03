@@ -53,7 +53,7 @@ function placeCaption() {
   const s = Math.min(W / vb.width, H / vb.height);
   const dw = vb.width * s, dh = vb.height * s;     // size of the drawing as shown
   fig.style.setProperty("--cap-top", `${art.offsetTop + (H + dh) / 2}px`);
-  fig.style.setProperty("--cap-left", `${art.offsetLeft + (W - dw) / 2}px`);
+  fig.style.setProperty("--cap-right", `${fig.clientWidth - (art.offsetLeft + (W + dw) / 2)}px`);
   fig.style.setProperty("--cap-width", `${dw}px`);
 }
 addEventListener("resize", placeCaption);
