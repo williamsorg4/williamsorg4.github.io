@@ -9,7 +9,7 @@
 const FIGURES = [
   { id: "galton", src: "art/galton.svg",          caption: "900 small decisions, one bell curve. The red one is me." },
   { id: "walk",   src: "art/random-walk.svg",     caption: "A random walk, five thousand steps so far. The next one is a PhD.", cls: "walk-art" },
-  { id: "hill",   src: "art/boston-marathon-map.svg", caption: "Boston, mile 0 to 26.2. Everything worth doing has a hill around mile 20.", cls: "boston-art", init: drawBoston },
+  { id: "hill",   src: "art/boston-marathon-map.svg", caption: "Boston Marathon Course", cls: "boston-art", init: drawBoston },
   { id: "bogota", src: "art/bogota-jobs.svg",     caption: "Job density in Bogotá.", cls: "map-art" },
 ];
 
