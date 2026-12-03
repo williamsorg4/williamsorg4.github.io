@@ -31,7 +31,7 @@ img,svg{display:block;max-width:100%;height:auto}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* underline style for prose links */
-.elsewhere a,.cv-link a,.fn a,.contact a{background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;transition:color .2s}
+.elsewhere a,.cv-link a,.contact a{background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;transition:color .2s}
 .elsewhere a:hover,.cv-link a:hover,.contact a:hover,.top nav a:hover{color:var(--red)}
 
 /* ── Header ─────────────────────────────────────────────────── */
@@ -46,7 +46,6 @@ img,svg{display:block;max-width:100%;height:auto}
 .big-name{font-size:clamp(80px,10vw,167px);line-height:.86;letter-spacing:-.025em;margin-bottom:34px}
 .big-name span{display:block}
 .intro p{font-size:clamp(19px,1.6vw,23px);max-width:400px}
-.fnref{font-family:var(--sans);font-size:11px;color:var(--red);vertical-align:super;line-height:0;margin-left:1px}
 .hero-art{position:relative;align-self:center;justify-self:end;width:min(640px,100%);padding-bottom:100px}
 /* fixed square frame: every figure is centered in the same box, so the name never moves */
 .art{position:relative;aspect-ratio:1/1}
@@ -61,21 +60,13 @@ img,svg{display:block;max-width:100%;height:auto}
 .hero-art figcaption{position:absolute;left:auto;right:var(--cap-right,0px);width:min(max(var(--cap-width,100%),380px),calc(100% - var(--cap-right,0px)));top:calc(var(--cap-top,100%) + 12px);text-align:right;font-style:italic;color:var(--grey);font-size:17px}
 .hero-art figcaption b{font-style:normal;font-weight:500;color:var(--ink);text-transform:uppercase;margin-right:10px;font-size:11px;letter-spacing:.1em}
 
-/* load animations (hooks set in tools/generate_art.py) */
-.art .walk{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 6s cubic-bezier(.45,.05,.3,1) .2s forwards}
-.art .ball{opacity:0;animation:drop .5s ease-out forwards;animation-delay:calc(var(--i) * 18ms + .2s)}
-.art .bar{transform-box:fill-box;transform-origin:bottom;transform:scaleY(0);animation:grow .9s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i) * 6ms)}
-.art .late{opacity:0;animation:fade .6s ease forwards;animation-delay:var(--late,2.6s)}
-.art.walk-art .late{--late:6s}
+/* load animations */
 .art .d0,.art .d1,.art .d2,.art .d3,.art .d4{opacity:0;animation:fade .5s ease forwards;animation-delay:calc(var(--d) * 120ms + .2s)}
 .art .d0{--d:0}.art .d1{--d:1}.art .d2{--d:2}.art .d3{--d:3}.art .d4{--d:4}
 /* Boston course map (js/main.js → drawBoston): tracts and the pale .casing .4s, course draws .4s → 2.6s, labels from 2.9s */
 .art.boston-art #fig-boston>:is(g,.casing){opacity:0;animation:fade .4s ease forwards}
 .art.boston-art #fig-boston :is(.route,.hills){stroke-dasharray:1;stroke-dashoffset:1}
 .art.boston-art #fig-boston>:is(text,circle,path:not(.route):not(.hills):not(.casing)){opacity:0;animation:fade .5s ease 2.9s forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
-@keyframes drop{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
-@keyframes grow{to{transform:scaleY(1)}}
 @keyframes fade{to{opacity:1}}
 
 /* ── Index of work (Wodniack-style catalogue) ───────────────── */
@@ -147,9 +138,7 @@ html:has(.lightbox[open]){overflow:hidden}
 .elsewhere a{background-size:100% 1px;padding-bottom:2px}
 
 /* ── Footer ─────────────────────────────────────────────────── */
-footer{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;padding:var(--gap) var(--pad) 50px}
-.fn{font-size:17px;color:var(--grey);max-width:440px}
-.fn a{color:var(--red);font-family:var(--sans);font-size:11px;vertical-align:super;background:none;margin-right:4px}
+footer{display:flex;justify-content:flex-end;align-items:flex-end;gap:40px;padding:var(--gap) var(--pad) 50px}
 .contact a{margin-left:26px}
 
 /* ── Game day: M → X (see js/main.js) ───────────────────────── */

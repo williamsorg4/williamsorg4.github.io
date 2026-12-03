@@ -9,12 +9,9 @@
    tight, where the 2-unit trim padding would be a wide margin).
    Force one with ?fig=<id>, e.g. ?fig=bogota.                      */
 const FIGURES = [
-  { id: "galton", src: "art/galton.svg",          caption: "900 small decisions, one bell curve. The red one is me." },
-  { id: "walk",   src: "art/random-walk.svg",     caption: "A random walk, five thousand steps so far. The next one is a PhD.", cls: "walk-art" },
   { id: "hill",   src: "art/boston-marathon-map.svg", caption: "Boston Marathon Course", cls: "boston-art", init: drawBoston },
   { id: "bogota", src: "art/bogota-jobs.svg",     caption: "Job density in Bogotá.", cls: "map-art" },
-  { id: "bite",   src: "art/bite-a.svg",          caption: "Bite, measured. Every step toward the fake, divided by the time it took.", cls: "loop-art", fit: false },
-  { id: "all22",  src: "art/bite-b.svg",          caption: "Twenty-one players doing their jobs. One linebacker reading the mesh.", cls: "loop-art", fit: false },
+  { id: "all22",  src: "art/bite-b.svg",          caption: "Linebacker Bite", cls: "loop-art", fit: false },
 ];
 
 /* ── 2. Game day ──────────────────────────────────────────────
