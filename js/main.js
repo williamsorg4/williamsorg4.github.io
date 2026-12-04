@@ -354,7 +354,15 @@ function setupThemeSwitch() {
   });
 }
 
+/* ── Coin flip on the portrait: hover on desktop, tap on touch ── */
+function setupCoin() {
+  const coin = document.querySelector(".coin");
+  if (!coin) return;
+  coin.addEventListener("click", () => coin.classList.toggle("flipped"));
+}
+
 document.addEventListener("DOMContentLoaded", async () => {
+  setupCoin();
   setupThemeSwitch();
   setupIndex();
   setupCarousel();

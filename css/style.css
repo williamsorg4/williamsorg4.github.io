@@ -101,6 +101,15 @@ html[data-theme="dark"] .theme-switch .ball{transform:translateX(12px) rotate(18
 .portrait{width:min(260px,100%);height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:50%}
 .portrait-fig figcaption{margin-top:12px;text-align:center;font-style:italic;color:var(--grey);font-size:16px}
 .portrait-fig figcaption b{font-style:normal;font-weight:500;color:var(--ink);text-transform:uppercase;margin-right:8px;font-size:11px;letter-spacing:.1em}
+/* coin flip on the portrait (js/main.js → setupCoin) */
+.coin{position:relative;display:block;width:min(260px,100%);aspect-ratio:1/1;padding:0;border:0;background:none;cursor:pointer;perspective:900px;border-radius:50%}
+.coin-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .7s cubic-bezier(.4,.1,.2,1);border-radius:50%}
+.coin-face .portrait{width:100%;height:100%;display:block}
+.coin-back{transform:rotateY(180deg)}
+.coin.flipped .coin-front{transform:rotateY(-180deg)}
+.coin.flipped .coin-back{transform:rotateY(0deg)}
+@media (hover:hover){.coin:hover .coin-front{transform:rotateY(-180deg)}.coin:hover .coin-back{transform:rotateY(0deg)}}
+@media (prefers-reduced-motion:reduce){.coin-face{transition:opacity .3s;transform:none!important}.coin-back{opacity:0}.coin.flipped .coin-front,.coin:hover .coin-front{opacity:0}.coin.flipped .coin-back,.coin:hover .coin-back{opacity:1}}
 .roles li{margin-bottom:12px}
 .roles li i{color:var(--grey)}
 .cv-link{margin-top:26px}
