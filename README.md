@@ -8,7 +8,7 @@ css/style.css         all styles (colors and spacing are tokens at the top)
 js/main.js            hero figure rotation, project index, photo carousel, game-day easter egg
 art/                  hero figures (SVG) — one is picked at random on each visit
 projects/             preview images for the Index of work (shown on hover)
-photos/               images for the "Off the clock" carousel
+photos/               images for the "Life" carousel
 cv/                   william-sorg-cv.pdf (placeholder — replace with the real one)
 assets/               self-hosted fonts (Crimson Text, Inter — SIL OFL) and favicon
 ```

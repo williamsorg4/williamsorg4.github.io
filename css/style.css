@@ -97,7 +97,7 @@ img,svg{display:block;max-width:100%;height:auto}
 .roles li i{color:var(--grey)}
 .cv-link{margin-top:26px}
 
-/* ── Off the clock / carousel ───────────────────────────────── */
+/* ── Life / carousel ───────────────────────────────── */
 .off{padding:var(--gap) 0 0}
 .off-head{display:flex;justify-content:space-between;align-items:center;padding:0 var(--pad)}
 .controls{display:flex;align-items:center;gap:14px}
