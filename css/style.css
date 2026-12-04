@@ -93,8 +93,6 @@ html[data-theme="dark"] .theme-switch .ball{transform:translateX(12px) rotate(18
 .projects a:hover,.projects a:focus-visible{background:var(--ink);color:var(--bg);outline:none}
 .projects a:hover .title,.projects a:focus-visible .title{font-style:italic}
 .projects a:hover .code,.projects a:hover .tags{color:#aaa}
-.peek{position:absolute;left:0;top:0;width:230px;height:290px;object-fit:cover;pointer-events:none;opacity:0;transform:translate(-50%,-50%) rotate(2deg) scale(.92);transition:opacity .2s,transform .25s;z-index:3}
-.peek.on{opacity:1;transform:translate(-50%,-50%) rotate(2deg) scale(1)}
 
 /* ── Roles ──────────────────────────────────────────────────── */
 .roles{display:grid;grid-template-columns:minmax(260px,420px) 1fr 1fr;gap:40px;padding:var(--gap) var(--pad) 0}
@@ -110,6 +108,7 @@ html[data-theme="dark"] .theme-switch .ball{transform:translateX(12px) rotate(18
 /* ── Life / carousel ───────────────────────────────── */
 .off{padding:var(--gap) 0 0}
 .off-head{display:flex;justify-content:space-between;align-items:center;padding:0 var(--pad)}
+.off-head h2{font-family:var(--serif);font-size:clamp(26px,2.2vw,32px);letter-spacing:0;line-height:1.1}
 .controls{display:flex;align-items:center;gap:14px}
 .controls button{font:inherit;font-size:16px;background:none;border:0;color:var(--ink);cursor:pointer;padding:4px 6px}
 .controls button:hover{color:var(--red)}
@@ -175,7 +174,6 @@ footer{display:flex;justify-content:flex-end;align-items:flex-end;gap:40px;paddi
   .projects .code{grid-column:1/-1}
   .projects .tags{grid-column:1}
   .projects .year{grid-row:3;grid-column:2}
-  .peek{display:none}
   .roles{grid-template-columns:1fr;gap:28px}
   .carousel{gap:24px}
   footer{flex-direction:column;align-items:flex-start}

@@ -154,7 +154,7 @@ function crossOutMs(root = document.body) {
 }
 
 /* ── 3. Index of work ─────────────────────────────────────────
-   Numbers entries (№ 001/006) and shows a preview that follows the cursor. */
+   Numbers entries (№ 001/006). */
 function setupIndex() {
   const list = document.querySelector(".projects");
   if (!list) return;
@@ -163,19 +163,6 @@ function setupIndex() {
   items.forEach((a, i) => { a.querySelector(".code").textContent = `№ ${pad(i + 1)}/${pad(items.length)}`; });
   const label = document.querySelector(".count-label");
   if (label) label.textContent = `${String(items.length).padStart(2, "0")} entries`;
-
-  const peek = document.querySelector(".peek");
-  const section = list.closest(".index");
-  if (!peek || !matchMedia("(hover: hover)").matches) return;
-  items.forEach(a => {
-    a.addEventListener("mouseenter", () => { peek.src = a.dataset.thumb; peek.classList.add("on"); });
-    a.addEventListener("mouseleave", () => peek.classList.remove("on"));
-  });
-  section.addEventListener("mousemove", e => {
-    const r = section.getBoundingClientRect();
-    peek.style.left = `${e.clientX - r.left + 210}px`;
-    peek.style.top = `${e.clientY - r.top}px`;
-  });
 }
 
 /* ── 4. Photo carousel ────────────────────────────────────────
