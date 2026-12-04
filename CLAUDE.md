@@ -9,6 +9,7 @@ William Sorg's personal homepage: one static page on GitHub Pages. Statistics & 
 - Hero figures are original statistical artwork in thin ink lines with a single scarlet accent and a dry one-line caption ("Fig. 1 — ..."). Redraw William's real figures from their data in this style. Don't paste screenshots.
 - Accent color is #BB0000 (Ohio State scarlet) for every accent. Tab icon is 'WS' in Playfair Display Bold Italic, #BB0000, outlined as paths in assets/favicon.svg.
 - Header is sticky (61px desktop / 51px phone) with a 1px #e4e2dc bottom line and 15px menu text; section anchors use scroll-margin-top so headings land below it.
+- Dark theme via html[data-theme=dark] (#161616 bg, #ecebe6 ink); figures are recolored with attribute selectors in the dark-theme block at the end of style.css. The theme switch is a basketball rolling along a line.
 
 ## Tech rules
 - Hero figures sit in a fixed 1:1 frame (.art), centered, so the name's position never depends on the figure. Square figures fill it; wide ones letterbox.

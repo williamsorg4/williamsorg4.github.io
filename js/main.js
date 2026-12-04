@@ -346,7 +346,29 @@ function setupLightbox(photos, onClose) {
   return { open };
 }
 
+
+/* ── Light/dark switch ────────────────────────────────────────
+   Light is the default; a visitor's choice is remembered.         */
+function setupThemeSwitch() {
+  const btn = document.querySelector(".theme-switch");
+  if (!btn) return;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  const apply = dark => {
+    document.documentElement.toggleAttribute("data-theme", false);
+    if (dark) document.documentElement.setAttribute("data-theme", "dark");
+    btn.setAttribute("aria-checked", String(dark));
+    if (meta) meta.content = dark ? "#161616" : "#fafaf7";
+  };
+  apply(document.documentElement.getAttribute("data-theme") === "dark");
+  btn.addEventListener("click", () => {
+    const dark = document.documentElement.getAttribute("data-theme") !== "dark";
+    apply(dark);
+    try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch {}
+  });
+}
+
 document.addEventListener("DOMContentLoaded", async () => {
+  setupThemeSwitch();
   setupIndex();
   setupCarousel();
   await loadFigure();

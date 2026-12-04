@@ -39,6 +39,16 @@ img,svg{display:block;max-width:100%;height:auto}
 .top nav{font-size:15px}
 .logo img{width:40px;height:40px}
 .top nav a{margin-left:28px}
+.top nav{display:flex;align-items:center}
+/* light/dark switch: a basketball rolling along a line (js/main.js → setupThemeSwitch) */
+.theme-switch{position:relative;width:28px;height:18px;margin-left:30px;padding:0;border:0;background:transparent;cursor:pointer;flex:none}
+.theme-switch::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1.5px solid var(--ink)}
+.theme-switch .ball{position:absolute;left:0;top:50%;width:16px;height:16px;margin-top:-8px;transition:transform .45s cubic-bezier(.3,.7,.3,1)}
+.theme-switch .bf{fill:var(--bg);stroke:var(--ink);stroke-width:1.4}
+.theme-switch .bs{fill:none;stroke:var(--ink);stroke-width:1.1}
+html[data-theme="dark"] .theme-switch .ball{transform:translateX(12px) rotate(180deg)}
+.theme-switch:hover::before{border-color:var(--red)}
+.theme-switch:hover .bf,.theme-switch:hover .bs{stroke:var(--red)}
 
 /* ── Hero ───────────────────────────────────────────────────── */
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:56px;padding:20px var(--pad) 0;min-height:calc(100vh - 61px)}
@@ -156,6 +166,7 @@ footer{display:flex;justify-content:flex-end;align-items:flex-end;gap:40px;paddi
   .top nav{font-size:14px}
   .logo img{width:34px;height:34px}
   .top nav a{margin-left:14px}
+  .theme-switch{margin-left:16px}
   .hero{grid-template-columns:1fr;min-height:0;gap:28px;padding-top:24px}
   .hero-art{justify-self:center;width:100%}
   .hero-art figcaption{font-size:15px}
@@ -176,12 +187,35 @@ footer{display:flex;justify-content:flex-end;align-items:flex-end;gap:40px;paddi
   .lb-prev{grid-row:3;grid-column:1}
   .lb-next{grid-row:3;grid-column:2}
 }
-@media (max-width:360px){.top nav{font-size:13px}.top nav a{margin-left:11px}}
-@media (max-width:330px){.top nav{font-size:12px;letter-spacing:.02em}.top nav a{margin-left:9px}}
+@media (max-width:360px){.top nav{font-size:13px}.top nav a{margin-left:11px}.theme-switch{margin-left:12px}}
+@media (max-width:330px){.top nav{font-size:12px;letter-spacing:.02em}.top nav a{margin-left:9px}.theme-switch{margin-left:10px}}
 
 @media (prefers-reduced-motion:reduce){
+  .theme-switch .ball{transition:none}
   html{scroll-behavior:auto}
   .lightbox[open],.lightbox::backdrop{animation:none}
   /* .loop-art figures (the BITEVelo SVGs) carry their own reduced-motion end state */
   .art:not(.loop-art) *{animation:none!important;opacity:1!important;transform:none!important;stroke-dashoffset:0!important}
 }
+
+/* ── Dark theme (html[data-theme="dark"]) ───────────────────── */
+html{transition:background-color .2s}
+html[data-theme="dark"]{--bg:#161616;--ink:#ecebe6;--grey:#8f8e89;--rule:#ecebe6;--hair:#2c2c2c;color-scheme:dark}
+html[data-theme="dark"] .top{border-bottom-color:var(--hair)}
+html[data-theme="dark"] .projects a:hover .code,html[data-theme="dark"] .projects a:hover .tags{color:#6b6b67}
+html[data-theme="dark"] .controls button:disabled{color:#444}
+/* figures: remap the light palette baked into the SVGs */
+html[data-theme="dark"] #art [fill="#fafaf7"],html[data-theme="dark"] #art [fill="#FFFFFF"]{fill:#161616}
+html[data-theme="dark"] #art [stroke="#fafaf7"]{stroke:#161616}
+html[data-theme="dark"] #art [fill="#111111"]{fill:#ecebe6}
+html[data-theme="dark"] #art [stroke="#111111"]{stroke:#ecebe6}
+html[data-theme="dark"] #art [stroke="#555555"]{stroke:#a3a29d}
+html[data-theme="dark"] #art [stroke="#D6D6D6"]{stroke:#343434}
+html[data-theme="dark"] #art [stroke="#E2E2E2"]{stroke:#3c3c3c}
+html[data-theme="dark"] #art [fill="#f4e1de"]{fill:#2b1d1c}
+html[data-theme="dark"] #art [fill="#e8b4b2"]{fill:#4a201f}
+html[data-theme="dark"] #art [fill="#da7d7c"]{fill:#701919}
+html[data-theme="dark"] #art [fill="#cb3e3e"],html[data-theme="dark"] #art [fill="#c83231"]{fill:#950c0c}
+html[data-theme="dark"] #fig-boston text{fill:#ecebe6;stroke:#161616}
+html[data-theme="dark"] #fig-boston .s{fill:#a3a29d}
+html[data-theme="dark"] #fig-boston .hh{fill:#ecebe6}
