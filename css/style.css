@@ -45,8 +45,8 @@ img,svg{display:block;max-width:100%;height:auto}
 .intro{align-self:center}
 .big-name{font-size:clamp(80px,10vw,167px);line-height:.86;letter-spacing:-.025em;margin-bottom:34px}
 .big-name span{display:block}
-.intro p{font-size:clamp(19px,1.6vw,23px);max-width:400px}
-.intro .interests{margin-top:10px;font-size:13px;letter-spacing:.06em;color:var(--grey);max-width:none;line-height:1.6}
+.intro p{font-size:clamp(21px,1.75vw,25px);max-width:440px}
+.intro .interests{margin-top:10px;font-size:14px;letter-spacing:.06em;color:var(--grey);max-width:none;line-height:1.6}
 .intro .interests span{white-space:nowrap}
 .hero-art{position:relative;align-self:center;justify-self:end;width:min(640px,100%);padding-bottom:100px}
 /* fixed square frame: every figure is centered in the same box, so the name never moves */
