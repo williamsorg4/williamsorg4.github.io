@@ -361,7 +361,81 @@ function setupCoin() {
   coin.addEventListener("click", () => coin.classList.toggle("flipped"));
 }
 
+
+/* ── Poster lightbox: links with data-lightbox open the image full-screen.
+   Click/tap to zoom in at that spot, drag (or swipe) to pan, Esc or ✕ to close. */
+function setupLightbox() {
+  const links = document.querySelectorAll("a[data-lightbox]");
+  if (!links.length) return;
+  let lb, stage, img, opener;
+  const build = () => {
+    lb = document.createElement("div");
+    lb.className = "lb";
+    lb.setAttribute("role", "dialog");
+    lb.setAttribute("aria-modal", "true");
+    lb.innerHTML = `<div class="lb-bar"><span class="lb-title"></span><nav>
+        <a class="lb-pdf" download>Download PDF ↓</a>
+        <button type="button" class="lb-close" aria-label="Close">✕</button></nav></div>
+      <div class="lb-stage"><img alt=""></div>
+      <div class="lb-hint">Click to zoom · Esc to close</div>`;
+    document.body.append(lb);
+    stage = lb.querySelector(".lb-stage");
+    img = stage.querySelector("img");
+    lb.querySelector(".lb-close").addEventListener("click", close);
+
+    // click to zoom in at the clicked point, click again to zoom out; drag to pan
+    let down = null, moved = false;
+    stage.addEventListener("pointerdown", e => {
+      if (e.pointerType !== "mouse") return;
+      down = { x: e.clientX, y: e.clientY, l: stage.scrollLeft, t: stage.scrollTop }; moved = false;
+    });
+    stage.addEventListener("pointermove", e => {
+      if (!down || !lb.classList.contains("zoomed")) return;
+      const dx = e.clientX - down.x, dy = e.clientY - down.y;
+      if (Math.abs(dx) + Math.abs(dy) > 4) { moved = true; stage.classList.add("dragging"); }
+      stage.scrollLeft = down.l - dx; stage.scrollTop = down.t - dy;
+    });
+    addEventListener("pointerup", () => { down = null; stage && stage.classList.remove("dragging"); });
+    stage.addEventListener("click", e => {
+      if (moved) { moved = false; return; }
+      if (!lb.classList.contains("zoomed")) {
+        if (e.target !== img) { close(); return; }          // click on the dark backdrop closes
+        const r = img.getBoundingClientRect();
+        const fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+        lb.classList.add("zoomed");
+        stage.scrollLeft = fx * img.offsetWidth - stage.clientWidth / 2;
+        stage.scrollTop = fy * img.offsetHeight - stage.clientHeight / 2;
+      } else {
+        lb.classList.remove("zoomed");
+      }
+    });
+  };
+  const open = a => {
+    if (!lb) build();
+    opener = a;
+    img.src = a.getAttribute("href");
+    img.alt = a.querySelector("img")?.alt || "";
+    lb.querySelector(".lb-title").textContent = a.dataset.title || "";
+    const pdf = lb.querySelector(".lb-pdf");
+    pdf.hidden = !a.dataset.pdf;
+    if (a.dataset.pdf) pdf.href = a.dataset.pdf;
+    lb.classList.remove("zoomed");
+    document.body.classList.add("lb-lock");
+    requestAnimationFrame(() => lb.classList.add("open"));
+    lb.querySelector(".lb-close").focus();
+  };
+  function close() {
+    lb.classList.remove("open", "zoomed");
+    document.body.classList.remove("lb-lock");
+    setTimeout(() => { if (!lb.classList.contains("open")) lb.remove(), lb = null; }, 220);
+    opener && opener.focus();
+  }
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && lb && lb.classList.contains("open")) close(); });
+  links.forEach(a => a.addEventListener("click", e => { e.preventDefault(); open(a); }));
+}
+
 document.addEventListener("DOMContentLoaded", async () => {
+  setupLightbox();
   setupCoin();
   setupThemeSwitch();
   setupIndex();
