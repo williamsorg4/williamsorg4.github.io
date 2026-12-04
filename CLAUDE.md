@@ -18,6 +18,7 @@ William Sorg's personal homepage: one static page on GitHub Pages. Statistics & 
 - Roles portrait is a coin: hover (desktop) or tap (phone) flips from photos/portrait.jpg to photos/portraitback.jpg; reduced motion cross-fades.
 - Projects can have their own page at projects/<name>/index.html, copying the header/footer from index.html with ../../ paths; posters are shown as JPGs rendered from the PDF (pdftoppm -r 60), with a Download PDF link.
 - Any link with data-lightbox (plus optional data-title and data-pdf) opens its href image in the lightbox.
+- Carousel photos use setupLightbox (dialog.lightbox); posters/slides use setupPosterViewer (.pv-*) — never reuse these names. Slide decks: render pages to projects/<name>/slides/NN.jpg and use the .deck markup from track-the-odds.
 - Plain HTML/CSS/JS, with no framework, bundler, or npm dependencies, and no analytics or tracking.
 - Everything has to work when served statically from the repo root (GitHub Pages, `.nojekyll` present).
 - Respect `prefers-reduced-motion`, keep the semantic HTML and alt text, and keep the mobile layout working (check at 390px).

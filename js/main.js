@@ -362,26 +362,32 @@ function setupCoin() {
 }
 
 
-/* ── Poster lightbox: links with data-lightbox open the image full-screen.
-   Click/tap to zoom in at that spot, drag (or swipe) to pan, Esc or ✕ to close. */
-function setupLightbox() {
-  const links = document.querySelectorAll("a[data-lightbox]");
+/* ── Poster viewer: links with data-lightbox open their image full-screen.
+   Click/tap zooms in at that spot, drag (or swipe) pans, Esc or ✕ closes.
+   Links sharing a data-gallery value page with ← → (buttons or arrow keys).
+   Separate from setupLightbox (the carousel photo viewer).          */
+function setupPosterViewer() {
+  const links = [...document.querySelectorAll("a[data-lightbox]")];
   if (!links.length) return;
-  let lb, stage, img, opener;
+  const pad = k => String(k).padStart(2, "0");
+  let pv, stage, img, opener, set = [], idx = 0;
   const build = () => {
-    lb = document.createElement("div");
-    lb.className = "lb";
-    lb.setAttribute("role", "dialog");
-    lb.setAttribute("aria-modal", "true");
-    lb.innerHTML = `<div class="lb-bar"><span class="lb-title"></span><nav>
-        <a class="lb-pdf" download>Download PDF ↓</a>
-        <button type="button" class="lb-close" aria-label="Close">✕</button></nav></div>
-      <div class="lb-stage"><img alt=""></div>
-      <div class="lb-hint">Click to zoom · Esc to close</div>`;
-    document.body.append(lb);
-    stage = lb.querySelector(".lb-stage");
+    pv = document.createElement("div");
+    pv.className = "pv";
+    pv.setAttribute("role", "dialog");
+    pv.setAttribute("aria-modal", "true");
+    pv.innerHTML = `<div class="pv-bar"><span class="pv-title"></span><nav>
+        <span class="pv-pager"><button type="button" class="pv-prev" aria-label="Previous">←</button><span class="pv-pos"></span><button type="button" class="pv-next" aria-label="Next">→</button></span>
+        <a class="pv-pdf" download>Download PDF ↓</a>
+        <button type="button" class="pv-close" aria-label="Close">✕</button></nav></div>
+      <div class="pv-stage"><img alt=""></div>
+      <div class="pv-hint">Click to zoom · Esc to close</div>`;
+    document.body.append(pv);
+    stage = pv.querySelector(".pv-stage");
     img = stage.querySelector("img");
-    lb.querySelector(".lb-close").addEventListener("click", close);
+    pv.querySelector(".pv-close").addEventListener("click", close);
+    pv.querySelector(".pv-prev").addEventListener("click", () => go(-1));
+    pv.querySelector(".pv-next").addEventListener("click", () => go(1));
 
     // click to zoom in at the clicked point, click again to zoom out; drag to pan
     let down = null, moved = false;
@@ -390,7 +396,7 @@ function setupLightbox() {
       down = { x: e.clientX, y: e.clientY, l: stage.scrollLeft, t: stage.scrollTop }; moved = false;
     });
     stage.addEventListener("pointermove", e => {
-      if (!down || !lb.classList.contains("zoomed")) return;
+      if (!down || !pv.classList.contains("zoomed")) return;
       const dx = e.clientX - down.x, dy = e.clientY - down.y;
       if (Math.abs(dx) + Math.abs(dy) > 4) { moved = true; stage.classList.add("dragging"); }
       stage.scrollLeft = down.l - dx; stage.scrollTop = down.t - dy;
@@ -398,44 +404,96 @@ function setupLightbox() {
     addEventListener("pointerup", () => { down = null; stage && stage.classList.remove("dragging"); });
     stage.addEventListener("click", e => {
       if (moved) { moved = false; return; }
-      if (!lb.classList.contains("zoomed")) {
+      if (!pv.classList.contains("zoomed")) {
         if (e.target !== img) { close(); return; }          // click on the dark backdrop closes
         const r = img.getBoundingClientRect();
         const fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
-        lb.classList.add("zoomed");
+        pv.classList.add("zoomed");
         stage.scrollLeft = fx * img.offsetWidth - stage.clientWidth / 2;
         stage.scrollTop = fy * img.offsetHeight - stage.clientHeight / 2;
       } else {
-        lb.classList.remove("zoomed");
+        pv.classList.remove("zoomed");
       }
     });
   };
-  const open = a => {
-    if (!lb) build();
-    opener = a;
+  const show = k => {
+    idx = (k + set.length) % set.length;
+    const a = set[idx];
     img.src = a.getAttribute("href");
     img.alt = a.querySelector("img")?.alt || "";
-    lb.querySelector(".lb-title").textContent = a.dataset.title || "";
-    const pdf = lb.querySelector(".lb-pdf");
+    pv.querySelector(".pv-title").textContent = a.dataset.title || "";
+    const pdf = pv.querySelector(".pv-pdf");
     pdf.hidden = !a.dataset.pdf;
     if (a.dataset.pdf) pdf.href = a.dataset.pdf;
-    lb.classList.remove("zoomed");
-    document.body.classList.add("lb-lock");
-    requestAnimationFrame(() => lb.classList.add("open"));
-    lb.querySelector(".lb-close").focus();
+    pv.querySelector(".pv-pager").hidden = set.length < 2;
+    pv.querySelector(".pv-pos").textContent = `${pad(idx + 1)} / ${pad(set.length)}`;
+    pv.classList.remove("zoomed");
+    [idx - 1, idx + 1].forEach(j => { if (set.length > 1) new Image().src = set[(j + set.length) % set.length].getAttribute("href"); });
+  };
+  const go = d => { if (set.length > 1) show(idx + d); };
+  const open = a => {
+    if (!pv) build();
+    opener = a;
+    set = a.dataset.gallery ? links.filter(l => l.dataset.gallery === a.dataset.gallery) : [a];
+    show(set.indexOf(a));
+    document.body.classList.add("pv-lock");
+    requestAnimationFrame(() => pv.classList.add("open"));
+    pv.querySelector(".pv-close").focus();
   };
   function close() {
-    lb.classList.remove("open", "zoomed");
-    document.body.classList.remove("lb-lock");
-    setTimeout(() => { if (!lb.classList.contains("open")) lb.remove(), lb = null; }, 220);
-    opener && opener.focus();
+    pv.classList.remove("open", "zoomed");
+    document.body.classList.remove("pv-lock");
+    const done = pv;
+    setTimeout(() => { if (!done.classList.contains("open")) { done.remove(); if (pv === done) pv = null; } }, 220);
+    // return focus to the current item (e.g. after paging through slides)
+    (set[idx] || opener)?.focus({ preventScroll: true });
+    document.dispatchEvent(new CustomEvent("posterviewer:close", { detail: { link: set[idx] } }));
   }
-  document.addEventListener("keydown", e => { if (e.key === "Escape" && lb && lb.classList.contains("open")) close(); });
+  document.addEventListener("keydown", e => {
+    if (!pv || !pv.classList.contains("open")) return;
+    if (e.key === "Escape") close();
+    if (e.key === "ArrowLeft" && !pv.classList.contains("zoomed")) { e.preventDefault(); go(-1); }
+    if (e.key === "ArrowRight" && !pv.classList.contains("zoomed")) { e.preventDefault(); go(1); }
+  });
   links.forEach(a => a.addEventListener("click", e => { e.preventDefault(); open(a); }));
 }
 
+/* ── Slide deck on project pages: one slide at a time, ← → buttons,
+   arrow keys and swipe; clicking a slide opens it in the poster viewer. */
+function setupDeck() {
+  const deck = document.querySelector(".deck");
+  if (!deck) return;
+  const track = deck.querySelector(".deck-track");
+  const slides = [...track.children];
+  const pos = deck.querySelector(".deck-pos");
+  const pad = k => String(k).padStart(2, "0");
+  const current = () => Math.round(track.scrollLeft / track.clientWidth);
+  const update = () => {
+    const i = current();
+    pos.textContent = `${pad(i + 1)} / ${pad(slides.length)}`;
+    deck.querySelector(".deck-prev").disabled = i === 0;
+    deck.querySelector(".deck-next").disabled = i === slides.length - 1;
+  };
+  const go = i => track.scrollTo({ left: Math.max(0, Math.min(slides.length - 1, i)) * track.clientWidth, behavior: "smooth" });
+  deck.querySelector(".deck-prev").addEventListener("click", () => go(current() - 1));
+  deck.querySelector(".deck-next").addEventListener("click", () => go(current() + 1));
+  track.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight") { e.preventDefault(); go(current() + 1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); go(current() - 1); }
+  });
+  track.addEventListener("scroll", () => requestAnimationFrame(update), { passive: true });
+  addEventListener("resize", () => { track.scrollLeft = current() * track.clientWidth; });
+  // after paging in the full-screen viewer, keep the deck on the same slide
+  document.addEventListener("posterviewer:close", e => {
+    const i = slides.indexOf(e.detail.link?.closest(".deck-track > *"));
+    if (i >= 0) track.scrollTo({ left: i * track.clientWidth });
+  });
+  update();
+}
+
 document.addEventListener("DOMContentLoaded", async () => {
-  setupLightbox();
+  setupPosterViewer();
+  setupDeck();
   setupCoin();
   setupThemeSwitch();
   setupIndex();
