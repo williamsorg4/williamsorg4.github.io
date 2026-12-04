@@ -16,6 +16,7 @@ William Sorg's personal homepage: one static page on GitHub Pages. Statistics & 
 - Hero frame (.art) is a fixed square; fitToFrame() trims each SVG and centers it; placeCaption() sets the caption's position from the drawing's shown size.
 - Hero caption (Fig. 1) is right-aligned to the drawing's right edge, 12px below it. Roles section has a circular portrait (photos/portrait.jpg) centered in the left column with a centered 'Fig. 2' caption; columns are Education and Work.
 - Roles portrait is a coin: hover (desktop) or tap (phone) flips from photos/portrait.jpg to photos/portraitback.jpg; reduced motion cross-fades.
+- Projects can have their own page at projects/<name>/index.html, copying the header/footer from index.html with ../../ paths; posters are shown as JPGs rendered from the PDF (pdftoppm -r 60), with a Download PDF link.
 - Plain HTML/CSS/JS, with no framework, bundler, or npm dependencies, and no analytics or tracking.
 - Everything has to work when served statically from the repo root (GitHub Pages, `.nojekyll` present).
 - Respect `prefers-reduced-motion`, keep the semantic HTML and alt text, and keep the mobile layout working (check at 390px).
