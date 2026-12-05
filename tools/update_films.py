@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Rewrite data/films.json from the public Letterboxd RSS feed (Fig. 3, "Recently watched").
 
-Run daily by .github/workflows/letterboxd.yml; you can also run it by hand.
+Run every 6 hours by .github/workflows/activity.yml; you can also run it by hand.
 Only diary entries count: films logged with a watched date. If Letterboxd can't be reached,
 the existing file is left alone, so the site keeps showing the last good data.
 """

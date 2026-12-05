@@ -493,8 +493,8 @@ function setupDeck() {
 
 
 /* ── Recently run & watched (Fig. 3) ──────────────────────────
-   data/runs.json: not yet — runs will come from the Garmin Personal API (never Strava's API: its terms forbid public display).
-   data/films.json: rewritten daily by .github/workflows/letterboxd.yml.
+   data/runs.json: from the Garmin Personal API via tools/update_runs.py (never Strava's API: its terms forbid public display).
+   data/films.json: from Letterboxd via tools/update_films.py. Both are refreshed every 6 hours by .github/workflows/activity.yml.
    Items are spaced evenly in date order, not by real time, so the line never bunches up.
    .no-x keeps the numbers out of the game-day M → X swap. */
 async function setupLog() {

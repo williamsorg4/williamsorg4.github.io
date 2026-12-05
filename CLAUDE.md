@@ -29,7 +29,9 @@ William Sorg's personal homepage: one static page on GitHub Pages. Statistics & 
 - Commit with clear messages. Pushing to `main` deploys the site.
 
 ## Recently run & watched (Fig. 3, Life section)
-- Runs: not live yet. Plan: tools/update_runs.py pulls them from the Garmin Personal API (key in the GitHub secret GARMIN_API_KEY) into `data/runs.json` — `{"date","miles","pace","note"}`, oldest first. Never use Strava's API: its terms forbid showing activities publicly. When runs go live, update the Fig. 3 caption.
-- Films: `data/films.json` is rewritten daily by `.github/workflows/letterboxd.yml` from letterboxd.com/wsorg/rss/ (diary entries only). Don't edit it by hand; run `python3 tools/update_films.py` to refresh locally.
+- Runs: `data/runs.json` comes from the Garmin Personal API via `tools/update_runs.py` (key in the env var / GitHub secret GARMIN_API_KEY; never print, log or save it) — `{"date","miles","pace","note"}`, the 10 most recent runs, oldest first. Save only those four fields, never GPS, location or heart rate. `note` is the activity name only if renamed from Garmin's default. On failure it leaves the file alone and exits non-zero. Never use Strava's API: its terms forbid showing activities publicly. The Fig. 3 caption doesn't mention Garmin.
+- The Garmin key expires yearly. To renew, create a new key at connect.garmin.com/app/settings/personalApiToken and run `gh secret set GARMIN_API_KEY`.
+- Films: `data/films.json` comes from letterboxd.com/wsorg/rss/ (diary entries only) via `tools/update_films.py`.
+- `.github/workflows/activity.yml` ("Runs & films") runs both every 6 hours and commits either file if it changed; films still commit if the runs step fails. Don't edit the JSON files by hand.
 - `setupLog()` in js/main.js shows the last 3 of each (either file may be missing), evenly spaced in date order (runs above the line, films below); phones get two lists. `.no-x` keeps it out of the game-day swap.
 - Hero icon row (`.social`): Email, LinkedIn, GitHub only — no CV icon (CV is in the header).
