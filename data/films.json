@@ -1,19 +1,5 @@
 [
   {
-    "date": "2025-12-25",
-    "title": "The Holdovers",
-    "year": 2023,
-    "rating": 5.0,
-    "url": "https://letterboxd.com/wsorg/film/the-holdovers/"
-  },
-  {
-    "date": "2025-12-26",
-    "title": "The Vanishing",
-    "year": 1988,
-    "rating": 3.0,
-    "url": "https://letterboxd.com/wsorg/film/the-vanishing/"
-  },
-  {
     "date": "2025-12-29",
     "title": "Marty Supreme",
     "year": 2025,
@@ -68,5 +54,19 @@
     "year": 2026,
     "rating": 4.0,
     "url": "https://letterboxd.com/wsorg/film/spider-man-brand-new-day/"
+  },
+  {
+    "date": "2026-11-26",
+    "title": "Planes, Trains and Automobiles",
+    "year": 1987,
+    "rating": 4.5,
+    "url": "https://letterboxd.com/wsorg/film/planes-trains-and-automobiles/"
+  },
+  {
+    "date": "2026-11-26",
+    "title": "Prisoners",
+    "year": 2013,
+    "rating": 4.0,
+    "url": "https://letterboxd.com/wsorg/film/prisoners/1/"
   }
 ]
