@@ -125,7 +125,7 @@ function crossOutMs(root = document.body) {
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
     acceptNode(n) {
       const p = n.parentElement;
-      if (!p || p.closest("script,style,svg,noscript,.sr-only") || !/m/i.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
+      if (!p || p.closest("script,style,svg,noscript,.sr-only,.no-x") || !/m/i.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
       return NodeFilter.FILTER_ACCEPT;
     },
   });
@@ -491,6 +491,44 @@ function setupDeck() {
   update();
 }
 
+
+/* ── Recently run & watched (Fig. 3) ──────────────────────────
+   data/runs.json: not yet — runs will come from the Garmin Personal API (never Strava's API: its terms forbid public display).
+   data/films.json: rewritten daily by .github/workflows/letterboxd.yml.
+   Items are spaced evenly in date order, not by real time, so the line never bunches up.
+   .no-x keeps the numbers out of the game-day M → X swap. */
+async function setupLog() {
+  const fig = document.getElementById("log");
+  if (!fig) return;
+  // either file may be missing or empty; show whatever is there
+  const load = u => fetch(u, { cache: "no-cache" }).then(r => (r.ok ? r.json() : [])).catch(() => []);
+  let [runs, films] = await Promise.all([load("data/runs.json"), load("data/films.json")]);
+  const last3 = a => a.slice().sort((x, y) => x.date.localeCompare(y.date)).slice(-3);
+  runs = last3(runs); films = last3(films);
+  if (!runs.length && !films.length) { fig.hidden = true; return; }
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const day = d => new Date(d + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  const stars = r => (r ? "★".repeat(Math.floor(r)) + (r % 1 ? "½" : "") : "");
+  const mi = m => (+m).toFixed(1);
+  const runHTML = r => `<div class="n">${mi(r.miles)} mi</div><div class="s">${day(r.date)} · ${r.pace}/mi${r.note ? " · " + esc(r.note) : ""}</div>`;
+  const filmHTML = f => `<div class="n"><a href="${esc(f.url)}">${esc(f.title)}</a></div><div class="s">${day(f.date)}${f.rating ? ` · <span class="stars">${stars(f.rating)}</span>` : ""}</div>`;
+
+  const items = [...runs.map(r => ({ kind: "run", d: r })), ...films.map(f => ({ kind: "film", d: f }))]
+    .sort((a, b) => a.d.date.localeCompare(b.d.date) || (a.kind === "run" ? -1 : 1));
+  const tl = fig.querySelector(".log-tl");
+  tl.style.gridTemplateColumns = `repeat(${items.length}, minmax(0,1fr))`;
+  tl.innerHTML = `<span class="rail"></span>` + items.map((it, i) =>
+    `<div class="ev ${it.kind}" style="grid-column:${i + 1}">${it.kind === "run" ? runHTML(it.d) : filmHTML(it.d)}</div>` +
+    `<span class="dot ${it.kind === "run" ? "r" : "f"}" style="grid-column:${i + 1}"></span>`).join("");
+
+  // phones: two plain lists, newest first
+  const li = (n, s) => `<li><span class="n">${n}</span><span class="s">${s}</span></li>`;
+  fig.querySelector(".log-lists").innerHTML =
+    (runs.length ? `<div><h3>Recently run</h3><ol>${runs.slice().reverse().map(r => li(`${mi(r.miles)} mi`, `${day(r.date)} · ${r.pace}/mi`)).join("")}</ol></div>` : "") +
+    (films.length ? `<div><h3>Recently watched</h3><ol>${films.slice().reverse().map(f => li(`<i><a href="${esc(f.url)}">${esc(f.title)}</a></i>`, f.rating ? `<span class="stars">${stars(f.rating)}</span>` : day(f.date))).join("")}</ol></div>` : "");
+  fig.classList.toggle("no-runs", !runs.length);
+}
+
 document.addEventListener("DOMContentLoaded", async () => {
   setupPosterViewer();
   setupDeck();
@@ -498,6 +536,6 @@ document.addEventListener("DOMContentLoaded", async () => {
   setupThemeSwitch();
   setupIndex();
   setupCarousel();
-  await loadFigure();
+  await Promise.all([loadFigure(), setupLog()]);
   if (isGameDay()) crossOutMs();
 });

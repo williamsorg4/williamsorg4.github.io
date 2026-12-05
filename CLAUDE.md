@@ -27,3 +27,9 @@ William Sorg's personal homepage: one static page on GitHub Pages. Statistics & 
 ## Workflow
 - Preview with `python3 -m http.server 8000`.
 - Commit with clear messages. Pushing to `main` deploys the site.
+
+## Recently run & watched (Fig. 3, Life section)
+- Runs: not live yet. Plan: tools/update_runs.py pulls them from the Garmin Personal API (key in the GitHub secret GARMIN_API_KEY) into `data/runs.json` — `{"date","miles","pace","note"}`, oldest first. Never use Strava's API: its terms forbid showing activities publicly. When runs go live, update the Fig. 3 caption.
+- Films: `data/films.json` is rewritten daily by `.github/workflows/letterboxd.yml` from letterboxd.com/wsorg/rss/ (diary entries only). Don't edit it by hand; run `python3 tools/update_films.py` to refresh locally.
+- `setupLog()` in js/main.js shows the last 3 of each (either file may be missing), evenly spaced in date order (runs above the line, films below); phones get two lists. `.no-x` keeps it out of the game-day swap.
+- Hero icon row (`.social`): Email, LinkedIn, GitHub only — no CV icon (CV is in the header).
