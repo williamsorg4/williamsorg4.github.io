@@ -35,3 +35,9 @@ William Sorg's personal homepage: one static page on GitHub Pages. Statistics & 
 - `.github/workflows/activity.yml` ("Runs & films") runs both every 6 hours and commits either file if it changed; films still commit if the runs step fails. Don't edit the JSON files by hand.
 - `setupLog()` in js/main.js shows the last 3 of each (either file may be missing), evenly spaced in date order (runs above the line, films below); phones get two lists. `.no-x` keeps it out of the game-day swap.
 - Hero icon row (`.social`): Email, LinkedIn, GitHub only — no CV icon (CV is in the header).
+
+## Linebacker Bite slides (projects/linebacker-bite/slides/)
+- Self-hosted copy of the Quarto revealjs render (embed-resources: false). Posit Connect can't be iframed, so don't link there.
+- Paths were tidied from the render: `Conference_Presentation_Website_files/` → `lib/`, `Figures/` → `figures/`, `Final Figures/` → `figures/final/`. PNGs wider than 2400px were downscaled. `controls: true` and `playsinline` on the video were added for the website.
+- The clip (figures/HillClip.mp4) is re-encoded: cropped, 1600px wide, H.264, no audio, +faststart (~2.4 MB). Keep videos small like this.
+- To update after re-rendering: copy the new html to slides/index.html and redo those path renames.
