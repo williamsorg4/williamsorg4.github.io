@@ -158,9 +158,15 @@ function crossOutMs(root = document.body) {
 function setupIndex() {
   const list = document.querySelector(".projects");
   if (!list) return;
-  const items = [...list.querySelectorAll("a")];
+  const items = [...list.children];
   const pad = n => String(n).padStart(3, "0");
-  items.forEach((a, i) => { a.querySelector(".code").textContent = `№ ${pad(i + 1)}/${pad(items.length)}`; });
+  // pinned projects first (keeping their order), then the rest newest first, as written in the HTML
+  items.filter(li => li.hasAttribute("data-pinned")).reverse().forEach(li => list.prepend(li));
+  [...list.children].forEach((li, i) => {
+    const code = li.querySelector(".code");
+    code.textContent = `№ ${pad(i + 1)}`;
+    if (li.hasAttribute("data-pinned")) code.insertAdjacentHTML("beforeend", '<svg class="pin" viewBox="0 0 16 16" role="img" aria-label="Pinned"><title>Pinned</title><path d="M5.5 1.5h5l-.9 1.6v3.3l2.4 2.3v1.4H4V8.7l2.4-2.3V3.1z"/><path d="M8 10.1v4.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>');
+  });
   const label = document.querySelector(".count-label");
   if (label) label.textContent = `${String(items.length).padStart(2, "0")} entries`;
 }

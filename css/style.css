@@ -92,12 +92,15 @@ html[data-theme="dark"] .theme-switch .ball{transform:translateX(12px) rotate(18
 .index-head h2{font-size:inherit}
 .projects a{display:grid;grid-template-columns:170px 1fr minmax(160px,260px) 70px;align-items:baseline;gap:12px;border-bottom:1px solid var(--rule);padding:20px var(--pad) 16px;margin:0 calc(-1 * var(--pad));transition:background .25s,color .25s}
 .projects .title{font-size:clamp(34px,4.4vw,64px);line-height:1;letter-spacing:-.01em}
-.projects .code{color:var(--grey)}
+.projects .code{color:var(--grey);font-variant-numeric:tabular-nums}
 .projects .tags{font-style:italic;color:var(--grey)}
 .projects .year{text-align:right}
+.projects .pin{display:inline-block;width:14px;height:14px;margin-left:9px;vertical-align:-2px;fill:var(--red);color:var(--red);transform:rotate(30deg)}
+.projects .kind{font-style:normal;letter-spacing:.08em;text-transform:uppercase;font-size:10px;border:1px solid currentColor;border-radius:2px;padding:2px 5px 1px;margin-right:10px;vertical-align:2px}
 .projects a:hover,.projects a:focus-visible{background:var(--ink);color:var(--bg);outline:none}
 .projects a:hover .title,.projects a:focus-visible .title{font-style:italic}
 .projects a:hover .code,.projects a:hover .tags{color:#aaa}
+.projects a:hover .pin,.projects a:focus-visible .pin{fill:var(--red);color:var(--red)}
 
 /* ── Roles ──────────────────────────────────────────────────── */
 .roles{display:grid;grid-template-columns:minmax(260px,420px) 1fr 1fr;gap:40px;padding:var(--gap) var(--pad) 0}

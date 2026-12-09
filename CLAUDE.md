@@ -41,3 +41,9 @@ William Sorg's personal homepage: one static page on GitHub Pages. Statistics & 
 - Paths were tidied from the render: `Conference_Presentation_Website_files/` → `lib/`, `Figures/` → `figures/`, `Final Figures/` → `figures/final/`. PNGs wider than 2400px were downscaled. `controls: true` and `playsinline` on the video were added for the website.
 - The clip (figures/HillClip.mp4) is re-encoded: cropped, 1600px wide, H.264, no audio, +faststart (~2.4 MB). Keep videos small like this.
 - To update after re-rendering: copy the new html to slides/index.html and redo those path renames.
+
+## Index of work (homepage)
+- List projects newest first in index.html. setupIndex numbers them № 001, 002, … by their position as shown (pinned first). Each project page's meta № must match that position, so update the pages when a project is added or a pin changes.
+- `data-pinned` keeps a project at the top (setupIndex moves pinned items first, in their written order) and shows a small scarlet pin icon (labelled "Pinned" for screen readers).
+- Class projects get `<em class="kind small">Class</em>` at the start of `.tags`, and "Class project" in the page's meta line.
+- Project pager (← →) follows the list's date order (ignoring pins) and loops from the last project back to the first.
