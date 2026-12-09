@@ -7,11 +7,15 @@
    `init` runs once the SVG is inlined (e.g. a scripted entrance).
    `fit: false` keeps the SVG's own viewBox (for drawings already cropped
    tight, where the 2-unit trim padding would be a wide margin).
+   `srcDark` is a separately drawn dark version, shown instead of `src`
+   in dark mode (and swapped in when the theme switch is flipped), so the
+   dark-theme recolor rules in style.css don't apply to it.
    Force one with ?fig=<id>, e.g. ?fig=bogota.                      */
 const FIGURES = [
   { id: "hill",   src: "art/boston-marathon-map.svg", caption: "Boston Marathon Course", cls: "boston-art", init: drawBoston },
   { id: "bogota", src: "art/bogota-jobs.svg",     caption: "Job density in Bogotá.", cls: "map-art" },
   { id: "all22",  src: "art/bite-b.svg",          caption: "Linebacker Bite", cls: "loop-art", fit: false },
+  { id: "transfers", src: "art/transfers-web-light.svg", srcDark: "art/transfers-web-dark.svg", caption: "European Transfer Network", cls: "loop-art", fit: false },
 ];
 
 /* ── 2. Game day ──────────────────────────────────────────────
@@ -70,17 +74,32 @@ async function loadFigure() {
   storage("fig", fig.src);
   cap.textContent = fig.caption;
   if (fig.cls) host.classList.add(fig.cls);
-  try {
-    const res = await fetch(fig.src);
-    if (!res.ok) throw new Error(res.status);
-    host.innerHTML = await res.text();             // inline so the load animation can run (fresh nodes, so loops start at 0)
-    if (fig.fit !== false) fitToFrame(host.querySelector("svg"));
-    placeCaption();
-    const svg = host.querySelector("svg");
-    if (fig.init && svg) fig.init(svg);
-  } catch {
-    host.innerHTML = `<img src="${fig.src}" alt="">`; // e.g. opened from file:// — still shows, just no animation
+  const isDark = () => document.documentElement.getAttribute("data-theme") === "dark";
+  const srcFor = dark => (dark && fig.srcDark) || fig.src;
+  let shown = null;
+  const show = async src => {
+    shown = src;
+    try {
+      const res = await fetch(src);
+      if (!res.ok) throw new Error(res.status);
+      const text = await res.text();
+      if (src !== shown) return;                     // theme flipped again while this one loaded
+      host.innerHTML = text;                         // inline so the load animation can run (fresh nodes, so loops start at 0)
+      if (fig.fit !== false) fitToFrame(host.querySelector("svg"));
+      placeCaption();
+      const svg = host.querySelector("svg");
+      if (fig.init && svg) fig.init(svg);
+    } catch {
+      if (src === shown) host.innerHTML = `<img src="${src}" alt="">`; // e.g. opened from file:// — still shows, just no animation
+    }
+  };
+  if (fig.srcDark) {                                 // swap light/dark files when the theme switch is flipped
+    new MutationObserver(() => {
+      const src = srcFor(isDark());
+      if (src !== shown) show(src);
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   }
+  await show(srcFor(isDark()));
 }
 
 /* Boston course map: tracts fade in, then the course draws itself
