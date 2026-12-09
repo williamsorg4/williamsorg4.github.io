@@ -15,7 +15,7 @@ const FIGURES = [
   { id: "hill",   src: "art/boston-marathon-map.svg", caption: "Boston Marathon Course", cls: "boston-art", init: drawBoston },
   { id: "bogota", src: "art/bogota-jobs.svg",     caption: "Job density in Bogotá.", cls: "map-art" },
   { id: "all22",  src: "art/bite-b.svg",          caption: "Linebacker Bite", cls: "loop-art", fit: false },
-  { id: "transfers", src: "art/transfers-web-light.svg", srcDark: "art/transfers-web-dark.svg", caption: "European Transfer Network", cls: "loop-art", fit: false },
+  { id: "transfers", src: "art/transfers-web-light.svg", srcDark: "art/transfers-web-dark.svg", caption: "European Transfer Network", cls: "loop-art" },
 ];
 
 /* ── 2. Game day ──────────────────────────────────────────────
@@ -40,7 +40,12 @@ function storage(key, value) {
 function fitToFrame(svg) {
   if (!svg) return;
   svg.classList.add("measuring");                 // measure the finished drawing, not the first animation frame
+  const vb = svg.viewBox.baseVal;                 // leave out a background rect that covers the whole canvas
+  const bg = [...svg.querySelectorAll(":scope > rect")].filter(r => vb && vb.width &&
+    r.width.baseVal.value >= vb.width && r.height.baseVal.value >= vb.height);
+  bg.forEach(r => r.style.display = "none");
   const b = svg.getBBox(), pad = 2;
+  bg.forEach(r => r.style.display = "");
   svg.classList.remove("measuring");
   if (!b.width || !b.height) return;
   svg.setAttribute("viewBox", `${b.x - pad} ${b.y - pad} ${b.width + 2 * pad} ${b.height + 2 * pad}`);
