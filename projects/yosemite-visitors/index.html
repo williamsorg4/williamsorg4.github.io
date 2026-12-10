@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yosemite Monthly Visitors · William Sorg</title>
+  <meta name="description" content="Forecasting monthly visitors to Yosemite without COVID: a seasonal-means AR model and a SARIMA model compared against what actually happened.">
+  <meta name="theme-color" content="#fafaf7">
+  <meta property="og:title" content="William Sorg">
+  <meta property="og:description" content="Statistics & mathematics at Ohio State. Mostly thinking about sports.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="../../assets/favicon.ico" sizes="32x32">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="preload" href="../../assets/fonts/crimson-text-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../css/style.css">
+  <script>/* apply a saved theme before first paint, so dark mode never flashes light */try{if(localStorage.getItem("theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+  <script src="../../js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="top small">
+    <a href="../../" class="logo" aria-label="William Sorg, home"><img src="../../assets/favicon.svg" alt="" width="44" height="44"></a>
+    <nav aria-label="Sections">
+      <a href="../../#projects">Projects</a>
+      <a href="../../cv/william-sorg-cv.pdf" target="_blank" rel="noopener">CV</a>
+      <a href="../../#life">Life</a>
+      <a href="mailto:wsorg2004@gmail.com">Contact</a>
+      <button type="button" class="theme-switch" role="switch" aria-checked="false" aria-label="Dark mode" title="Dark mode"><svg class="ball" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" class="bf"/><path class="bs" d="M8 1v14M1 8h14M3.2 3.2c2.6 2.4 2.6 7.2 0 9.6M12.8 3.2c-2.6 2.4-2.6 7.2 0 9.6"/></svg></button>
+    </nav>
+  </header>
+
+  <main class="project-page" id="content">
+    <a class="back small" href="../../#projects">← Index of work</a>
+    <p class="meta small">№ 005 · 2026 · Class project · Time series, national parks</p>
+    <h1 class="project-title">Yosemite Monthly Visitors: Time Series Analysis</h1>
+    <p class="summary">How many people would have visited Yosemite without COVID? Using the National Park Service’s monthly recreation visits since 1979, I trained two models on pre-2020 data and forecast 2020–25: a regression with seasonal means and a cubic trend plus an AR(4) subset model, and a SARIMA(3,0,0)×(0,1,1)<sub>12</sub>. Both show visits far below expectation in the pandemic years, but they disagree on the rebound. The AR model says Yosemite never got back on trend; the SARIMA model, which I prefer for its better diagnostics and more realistic growth given park capacity, shows visitation fully recovered by about 2023.</p>
+    <dl class="facts">
+      <div><dt class="small label">Data</dt><dd>NPS monthly visits, 1979–present</dd></div>
+      <div><dt class="small label">Method</dt><dd>Seasonal means + AR(4), SARIMA</dd></div>
+      <div><dt class="small label">Course</dt><dd>STAT 5550, solo project</dd></div>
+    </dl>
+    <figure class="deck paper" aria-label="Report">
+      <div class="deck-track" tabindex="0" aria-label="Report pages, use the arrow keys">
+          <a href="pages/01.jpg" data-lightbox data-gallery="yosemite" data-title="Yosemite Monthly Visitors · Page 1 of 9" data-pdf="../YosemiteMonthlyVisitorsTimeSeries.pdf"><img src="pages/01.jpg" alt="Report page 1 of 9" width="1275" height="1650"></a>
+          <a href="pages/02.jpg" data-lightbox data-gallery="yosemite" data-title="Yosemite Monthly Visitors · Page 2 of 9" data-pdf="../YosemiteMonthlyVisitorsTimeSeries.pdf"><img src="pages/02.jpg" alt="Report page 2 of 9" width="1275" height="1650" loading="lazy"></a>
+          <a href="pages/03.jpg" data-lightbox data-gallery="yosemite" data-title="Yosemite Monthly Visitors · Page 3 of 9" data-pdf="../YosemiteMonthlyVisitorsTimeSeries.pdf"><img src="pages/03.jpg" alt="Report page 3 of 9" width="1275" height="1650" loading="lazy"></a>
+          <a href="pages/04.jpg" data-lightbox data-gallery="yosemite" data-title="Yosemite Monthly Visitors · Page 4 of 9" data-pdf="../YosemiteMonthlyVisitorsTimeSeries.pdf"><img src="pages/04.jpg" alt="Report page 4 of 9" width="1275" height="1650" loading="lazy"></a>
+          <a href="pages/05.jpg" data-lightbox data-gallery="yosemite" data-title="Yosemite Monthly Visitors · Page 5 of 9" data-pdf="../YosemiteMonthlyVisitorsTimeSeries.pdf"><img src="pages/05.jpg" alt="Report page 5 of 9" width="1275" height="1650" loading="lazy"></a>
+          <a href="pages/06.jpg" data-lightbox data-gallery="yosemite" data-title="Yosemite Monthly Visitors · Page 6 of 9" data-pdf="../YosemiteMonthlyVisitorsTimeSeries.pdf"><img src="pages/06.jpg" alt="Report page 6 of 9" width="1275" height="1650" loading="lazy"></a>
+          <a href="pages/07.jpg" data-lightbox data-gallery="yosemite" data-title="Yosemite Monthly Visitors · Page 7 of 9" data-pdf="../YosemiteMonthlyVisitorsTimeSeries.pdf"><img src="pages/07.jpg" alt="Report page 7 of 9" width="1275" height="1650" loading="lazy"></a>
+          <a href="pages/08.jpg" data-lightbox data-gallery="yosemite" data-title="Yosemite Monthly Visitors · Page 8 of 9" data-pdf="../YosemiteMonthlyVisitorsTimeSeries.pdf"><img src="pages/08.jpg" alt="Report page 8 of 9" width="1275" height="1650" loading="lazy"></a>
+          <a href="pages/09.jpg" data-lightbox data-gallery="yosemite" data-title="Yosemite Monthly Visitors · Page 9 of 9" data-pdf="../YosemiteMonthlyVisitorsTimeSeries.pdf"><img src="pages/09.jpg" alt="Report page 9 of 9" width="1275" height="1650" loading="lazy"></a>
+      </div>
+      <div class="deck-bar">
+        <figcaption><b class="small">Fig. 3</b> Report, 2026. Click a page to enlarge.</figcaption>
+        <div class="deck-controls small">
+          <span class="deck-nav"><button type="button" class="deck-prev" aria-label="Previous page">←</button><span class="deck-pos" aria-live="polite">01 / 09</span><button type="button" class="deck-next" aria-label="Next page">→</button></span>
+          <a href="../YosemiteMonthlyVisitorsTimeSeries.pdf" download>Download PDF ↓</a>
+        </div>
+      </div>
+    </figure>
+    <nav class="pager small" aria-label="More projects">
+      <a href="../transfer-network/">← European Football Transfer Network</a>
+      <a href="../track-the-odds/">Track the Odds →</a>
+    </nav>
+  </main>
+
+  <footer>
+    <p class="small colophon">© 2026 William Sorg</p>
+  </footer>
+</body>
+</html>

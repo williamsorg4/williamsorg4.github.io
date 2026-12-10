@@ -48,3 +48,4 @@ William Sorg's personal homepage: one static page on GitHub Pages. Statistics & 
 - `data-pinned` keeps a project at the top (setupIndex moves pinned items first, in their written order) and shows a small scarlet pin icon (labelled "Pinned" for screen readers).
 - Class projects get `<em class="kind small">Class</em>` at the start of `.tags`, and "Class project" in the page's meta line.
 - Project pager (← →) follows the list's date order (ignoring pins) and loops from the last project back to the first.
+- Reports/papers (portrait PDFs): render pages to projects/<name>/pages/NN.jpg (1275×1650) and use `<figure class="deck paper">` — same viewer as slides, narrower, 8.5×11 pages. See yosemite-visitors.
