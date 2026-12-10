@@ -432,6 +432,21 @@ function setupPosterViewer() {
       stage.scrollLeft = down.l - dx; stage.scrollTop = down.t - dy;
     });
     addEventListener("pointerup", () => { down = null; stage && stage.classList.remove("dragging"); });
+    // when not zoomed, the wheel or trackpad pages: down/right = next, up/left = previous.
+    // Deltas add up and there's a short pause after each turn, so one trackpad flick turns one page.
+    let wheelSum = 0, wheelLock = 0, wheelIdle;
+    pv.addEventListener("wheel", e => {
+      if (pv.classList.contains("zoomed") || set.length < 2) return;
+      e.preventDefault();
+      const d = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+      clearTimeout(wheelIdle);
+      wheelIdle = setTimeout(() => { wheelSum = 0; }, 200);
+      if (Date.now() < wheelLock) return;
+      wheelSum += e.deltaMode ? d * 40 : d;          // line-mode wheels report lines, not pixels
+      if (Math.abs(wheelSum) < 50) return;
+      go(wheelSum > 0 ? 1 : -1);
+      wheelSum = 0; wheelLock = Date.now() + 450;
+    }, { passive: false });
     stage.addEventListener("click", e => {
       if (moved) { moved = false; return; }
       if (!pv.classList.contains("zoomed")) {
