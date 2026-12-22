@@ -49,3 +49,7 @@ William Sorg's personal homepage: one static page on GitHub Pages. Statistics & 
 - Class projects get `<em class="kind small">Class</em>` at the start of `.tags`, and "Class project" in the page's meta line.
 - Project pager (← →) follows the list's date order (ignoring pins) and loops from the last project back to the first.
 - Reports/papers (portrait PDFs): render pages to projects/<name>/pages/NN.jpg (1275×1650) and use `<figure class="deck paper">` — same viewer as slides, narrower, 8.5×11 pages. See yosemite-visitors.
+
+## Link preview (Open Graph)
+- Every page's <head> points og:image at assets/og-image.jpg (1200×630, dark mode, transfer network with all Galatasaray links in red). Project pages use their own title/description for og:title/og:description.
+- Source: tools/og/card.html + tools/og/network-static.svg. To regenerate (e.g. after a custom domain, which also means updating og:url and og:image on every page): serve the repo, screenshot #card at 1200×630, save as assets/og-image.jpg.
