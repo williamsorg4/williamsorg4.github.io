@@ -1,12 +1,5 @@
 [
   {
-    "date": "2025-12-29",
-    "title": "Marty Supreme",
-    "year": 2025,
-    "rating": 4.5,
-    "url": "https://letterboxd.com/wsorg/film/marty-supreme/"
-  },
-  {
     "date": "2026-01-17",
     "title": "Bamboozled",
     "year": 2000,
@@ -68,5 +61,12 @@
     "year": 2013,
     "rating": 4.0,
     "url": "https://letterboxd.com/wsorg/film/prisoners/1/"
+  },
+  {
+    "date": "2026-12-22",
+    "title": "Avengers: Doomsday",
+    "year": 2026,
+    "rating": 2.0,
+    "url": "https://letterboxd.com/wsorg/film/avengers-doomsday/"
   }
 ]
