@@ -1,12 +1,5 @@
 [
   {
-    "date": "2026-01-17",
-    "title": "Bamboozled",
-    "year": 2000,
-    "rating": 2.5,
-    "url": "https://letterboxd.com/wsorg/film/bamboozled/"
-  },
-  {
     "date": "2026-02-07",
     "title": "Uncut Gems",
     "year": 2019,
@@ -68,5 +61,12 @@
     "year": 2026,
     "rating": 2.0,
     "url": "https://letterboxd.com/wsorg/film/avengers-doomsday/"
+  },
+  {
+    "date": "2026-12-25",
+    "title": "You Can See Everything",
+    "year": 2026,
+    "rating": 4.5,
+    "url": "https://letterboxd.com/wsorg/film/you-can-see-everything/"
   }
 ]
